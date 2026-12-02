@@ -1,0 +1,147 @@
+{
+ "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
+ "evidence": {
+  "config_sha256": "06c33ba1e49aafdf8cd56813a9b1ac3c193bba6dc7d026f9adc9e6a12b142214",
+  "inputs": {
+   "description": "Create branded CompleteTech LLC agentic development proposals, statements of work, and pilot plans as PDFs.",
+   "icon_sha256": "b1f3b0a8a29e2afd592a96a731a34823c3097d61e7e9f163c389f6dad2096db5",
+   "language": "Python",
+   "license": "MIT",
+   "override_sha256": null,
+   "owner": "CompleteTech-Skills",
+   "repo": "agentic-proposal-skill",
+   "topics": [
+    "agentic-development",
+    "agentic-workflows",
+    "claude-skill",
+    "codex-skill",
+    "completetech",
+    "pdf-generator",
+    "proposal",
+    "sow"
+   ],
+   "type": "agent-skills",
+   "visibility": "public"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "ab3aaf50fc453d17c5c846770a0b0b004a35dd98f2e0205a35e3e3fc8d7e73c9"
+   },
+   "assets/examples/example.webp": {
+    "sha256": "42c04e4b9317c3fdaf2ef104c939a1dca104109c4078b17ece079c6c33d38aff"
+   },
+   "docs/images/banner.png": {
+    "sha256": "39a9cb4d8a26126573b62436a8f4f033e875ef8f3a53a0b1a66a1889925360ae"
+   },
+   "docs/images/card.svg": {
+    "sha256": "7db4bf827a52bc528dfe5bee86fcf07a3582461bdd5b9f51c79957948bcc6f80"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "70dda43fd35ce27794d59ced4f81f7ccbd5a96c5951fed85ce91e6ce763aa72b",
+ "inputs": {
+  "description": "Create branded CompleteTech LLC agentic development proposals, statements of work, and pilot plans as PDFs.",
+  "icon_sha256": "b1f3b0a8a29e2afd592a96a731a34823c3097d61e7e9f163c389f6dad2096db5",
+  "language": "Python",
+  "license": "MIT",
+  "override_sha256": null,
+  "owner": "CompleteTech-Skills",
+  "repo": "agentic-proposal-skill",
+  "topics": [
+   "agentic-development",
+   "agentic-workflows",
+   "claude-skill",
+   "codex-skill",
+   "completetech",
+   "pdf-generator",
+   "proposal",
+   "sow"
+  ],
+  "type": "agent-skills",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 66172,
+   "chips": [
+    {
+     "box": [
+      520,
+      256.4,
+      96.1,
+      38
+     ],
+     "kind": "key",
+     "source": "cli",
+     "text": "Python"
+    },
+    {
+     "box": [
+      628.1,
+      256.4,
+      80.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Tests"
+    },
+    {
+     "box": [
+      720.2,
+      256.4,
+      147.3,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "CI workflows"
+    }
+   ],
+   "fingerprint": "70dda43fd35ce27794d59ced4f81f7ccbd5a96c5951fed85ce91e6ce763aa72b",
+   "icon_source": "cli",
+   "px": [
+    1280,
+    360
+   ],
+   "repository_id": 1248476357,
+   "scale": 1,
+   "sha256": "39a9cb4d8a26126573b62436a8f4f033e875ef8f3a53a0b1a66a1889925360ae"
+  },
+  "card.svg": {
+   "bytes": 22347,
+   "fingerprint": "70dda43fd35ce27794d59ced4f81f7ccbd5a96c5951fed85ce91e6ce763aa72b",
+   "repository_id": 1248476357,
+   "sha256": "7db4bf827a52bc528dfe5bee86fcf07a3582461bdd5b9f51c79957948bcc6f80"
+  }
+ },
+ "provenance": {
+  "fingerprint": "70dda43fd35ce27794d59ced4f81f7ccbd5a96c5951fed85ce91e6ce763aa72b",
+  "first_run_at": "2026-12-01T07:47:32Z",
+  "last_changed_at": "2026-12-01T07:47:32Z",
+  "last_run_at": "2026-12-01T07:47:32Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "assets/examples/example.webp",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "CompleteTech-Skills/agentic-proposal-skill",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
