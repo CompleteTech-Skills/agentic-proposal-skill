@@ -99,7 +99,7 @@ Rendered templates are drafts. Replace placeholders with verified client, scope,
 
 ## Example
 
-![Support Email Triage Agent — Pilot Proposal preview](assets/examples/example.webp)
+![Support Email Triage Agent — Pilot Proposal preview](assets/examples/example.png)
 
 Example files: [Markdown](assets/examples/example.md) · [PDF](assets/examples/example.pdf) · [DOCX](assets/examples/example.docx).
 
