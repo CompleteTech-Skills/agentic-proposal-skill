@@ -219,9 +219,13 @@ def publish_candidate_files(patterns: list[str]) -> list[Path]:
     return sorted(files)
 
 
+def package_name(spec: str) -> str:
+    return re.split(r"[<>=!~]", spec, 1)[0].strip().lower()
+
+
 def assert_dependency(openclaw: dict[str, Any], package: str) -> None:
     installs = openclaw.get("install") or []
-    packages = {str(item.get("package", "")).split(">=", 1)[0].lower() for item in installs if isinstance(item, dict)}
+    packages = {package_name(str(item.get("package", ""))) for item in installs if isinstance(item, dict)}
     if package.lower() not in packages:
         raise RuntimeError(f"metadata.openclaw.install must declare {package}")
 

@@ -22,7 +22,7 @@ Part of the CompleteTech LLC agentic services skill library. This skill turns ve
 - Homepage: https://github.com/CompleteTech-Skills/agentic-proposal-skill
 - README: https://github.com/CompleteTech-Skills/agentic-proposal-skill#readme
 - Runtime binaries: `python3`
-- Python packages: `reportlab>=4.0` (optional PNG preview: `pypdfium2`, `pillow`)
+- Python packages: `reportlab==4.5.1` (optional PNG preview: `pypdfium2==5.16.0`, `pillow==13.0.0`)
 - Intended registry/discovery tags: `latest`, `completetech`, `codex-skill`, `agentic-development`, `agentic-workflows`, `proposal`, `sow`, `sales`, `pdf`, `pdf-generator`
 - License: repository code, templates, and documentation use MIT; ClawHub publishing is intentionally skipped for now.
 - Brand assets: CompleteTech LLC names, logos, seals, and brand assets are reserved; see `BRAND_ASSETS.md`.
