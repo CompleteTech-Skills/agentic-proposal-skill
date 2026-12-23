@@ -108,8 +108,8 @@ python3 scripts/render_proposal.py --template one-page-pilot-proposal \
 ```
 
 - `--no-pdf` emits Markdown only (the original behavior); `--no-cover` drops the cover page.
-- For authorized CompleteTech output from an existing draft in a full checkout, run `python3 scripts/render_pdf.py --markdown artifact.md --out artifact.pdf --logo assets/logo.png --title "..."`.
-- Text-only installations omit the logo. Pass an approved local file to `--logo` for branded output or omit the flag for a preview.
+- For authorized CompleteTech output from an existing draft in a full checkout, run `python3 scripts/render_pdf.py --markdown artifact.md --out artifact.pdf --bundled-logo --title "..."`.
+- Text-only installations omit the logo. Replace `--bundled-logo` with `--logo PATH` to use approved local artwork, or omit both options for a preview.
 - The PDF supports a Markdown subset: `#`/`##`/`###` headings, paragraphs, `-` bullets, tables, `>` callouts, `**bold**`, and `[PAGE_BREAK]`. PDF requires `reportlab`; the optional `--png` preview requires `pypdfium2` and `pillow`. See `assets/examples/` for a rendered example.
 
 ## Network Boundary
