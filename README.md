@@ -4,8 +4,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
-    <img src="assets/logo.png" alt="CompleteTech LLC logo" width="260">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CompleteTech-Skills/agentic-proposal-skill/5c1c15bd470b8dbe0a475f6599d5378b2e07a1b3/assets/logo-dark.png">
+    <img src="https://raw.githubusercontent.com/CompleteTech-Skills/agentic-proposal-skill/5c1c15bd470b8dbe0a475f6599d5378b2e07a1b3/assets/logo.png" alt="CompleteTech LLC logo" width="260">
   </picture>
 </p>
 
@@ -15,6 +15,15 @@ A CompleteTech LLC Codex skill for creating proposal and SOW-style documents for
 
 Part of the CompleteTech LLC agentic services skill library. This skill turns verified discovery into buyer-facing proposals, SOWs, pilot recommendations, roadmaps, risk plans, and approval artifacts.
 
+## Explicit activation
+
+Ask for this skill by name. Codex uses `agents/openai.yaml` to prevent automatic activation. Claude Code, Copilot CLI and OpenClaw use `disable-model-invocation` in `SKILL.md`.
+
+- In pi, load the skill with `/skill:agentic-proposal-skill`. Its absence from the model’s list is intentional.
+- Hermes and OpenCode ignore the activation flag. Keep this skill out of automatic discovery on those hosts unless the operator can enforce explicit selection.
+
+A draft still requires human approval before any external use.
+
 ## OpenClaw / ClawHub Metadata
 
 - Skill key: `agentic-proposal-skill`
@@ -22,7 +31,7 @@ Part of the CompleteTech LLC agentic services skill library. This skill turns ve
 - Homepage: https://github.com/CompleteTech-Skills/agentic-proposal-skill
 - README: https://github.com/CompleteTech-Skills/agentic-proposal-skill#readme
 - Runtime binaries: `python3`
-- Python packages: `reportlab>=4.0` (optional PNG preview: `pypdfium2`, `pillow`)
+- Python packages: `reportlab==4.5.1` (optional PNG preview: `pypdfium2==5.16.0`, `pillow==13.0.0`)
 - Intended registry/discovery tags: `latest`, `completetech`, `codex-skill`, `agentic-development`, `agentic-workflows`, `proposal`, `sow`, `sales`, `pdf`, `pdf-generator`
 - License: repository code, templates, and documentation use MIT; ClawHub publishing is intentionally skipped for now.
 - Brand assets: CompleteTech LLC names, logos, seals, and brand assets are reserved; see `BRAND_ASSETS.md`.
@@ -81,9 +90,9 @@ Rendered templates are drafts. Replace placeholders with verified client, scope,
 
 ## Example
 
-![Support Email Triage Agent — Pilot Proposal preview](assets/examples/example.png)
+![Support Email Triage Agent — Pilot Proposal preview](https://raw.githubusercontent.com/CompleteTech-Skills/agentic-proposal-skill/5c1c15bd470b8dbe0a475f6599d5378b2e07a1b3/assets/examples/example.png)
 
-Example files: [Markdown](assets/examples/example.md) · [PDF](assets/examples/example.pdf) · [DOCX](assets/examples/example.docx).
+Read the [Markdown source](assets/examples/example.md). Download the [PDF](https://raw.githubusercontent.com/CompleteTech-Skills/agentic-proposal-skill/5c1c15bd470b8dbe0a475f6599d5378b2e07a1b3/assets/examples/example.pdf) or [DOCX](https://raw.githubusercontent.com/CompleteTech-Skills/agentic-proposal-skill/5c1c15bd470b8dbe0a475f6599d5378b2e07a1b3/assets/examples/example.docx).
 
 **Pilot proposal: Northwind Trading Co. — Customer Support Email Triage Agent**
 
@@ -92,18 +101,21 @@ Example files: [Markdown](assets/examples/example.md) · [PDF](assets/examples/e
 - Acceptance: routing accuracy ≥ 90% on a held-out labeled test set; zero unapproved sends.
 - Out of scope: autonomous sending and production deployment (handled by change order).
 
-Generate it in one command (branded PDF + Markdown, like the contract skill):
+The full checkout includes the example files in `assets/examples/`. The text-only bundle includes the Markdown source. The preview and downloads above point to the matching files on GitHub.
+
+To reproduce the example from its source in a full checkout, write a new PDF and preview to `output/` without changing the originals.
 
 ```bash
-pip install -r requirements.txt
-python3 scripts/render_proposal.py --template one-page-pilot-proposal \
-  --out assets/examples/example.pdf --png assets/examples/example.png \
-  --markdown-out assets/examples/example.md \
-  --logo assets/logo.png --title "Support Email Triage Agent — Pilot Proposal" --doc-type "PROPOSAL / STATEMENT OF WORK" \
-  --subtitle "Prepared for <b>Northwind Trading Co.</b>" --meta "PROPOSAL NO.=PRO-2026-0188" --meta "DATE=2026-05-20"
+python3 -m pip install -r requirements.txt
+python3 scripts/render_pdf.py \
+  --markdown assets/examples/example.md --out output/example.pdf --png output/example.png \
+  --bundled-logo --title "Support Email Triage Agent — Pilot Proposal" \
+  --doc-type "PROPOSAL / STATEMENT OF WORK" --subtitle "Prepared for <b>Northwind Trading Co.</b>" \
+  --meta "PROPOSAL NO.=PRO-2026-0188" --meta "DATE=2026-05-20" --meta "VALID THROUGH=2026-06-20" \
+  --footer "CompleteTech LLC — pilot proposal — demonstration artifact"
 ```
 
-The committed `example.{md,pdf,png}` use curated, realistic demonstration data for the Northwind Trading Co. support-triage pilot; pass `--var key=value` to fill template placeholders with your own facts.
+For a text-only installation, omit `--bundled-logo` or supply approved artwork with `--logo PATH`. Use the Quick Start template and `--var key=value` for your own proposal.
 
 ## Brand Notes
 

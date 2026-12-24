@@ -1,9 +1,12 @@
 ---
 name: agentic-proposal-skill
 description: >-
-  Create CompleteTech LLC agentic development proposals, statements of work, discovery recaps, pilot recommendations, evaluation plans, risk/control plans, implementation roadmaps, acceptance criteria, change orders, retainer proposals, and procurement-ready scope summaries. Use when Codex needs to bridge outreach emails and signed contracts/invoices by drafting buyer-facing proposal or SOW-style documents for bounded agentic workflow services.
+  Use when asked to draft an agentic development proposal, pilot plan, or statement of work. Exclude signing, invoicing, and email delivery.
 version: 1.0.2
+disable-model-invocation: true
 metadata:
+  author: CompleteTech LLC
+  tags: [proposals, statements-of-work, pilot-plans]
   openclaw:
     skillKey: agentic-proposal-skill
     homepage: https://github.com/CompleteTech-LLC/agentic-proposal-skill
@@ -12,7 +15,7 @@ metadata:
         - python3
     install:
       - kind: uv
-        package: reportlab>=4.0
+        package: reportlab==4.5.1
       - kind: uv
         package: pyyaml>=6.0
 ---
@@ -27,7 +30,9 @@ Create proposal and SOW-style sales documents for CompleteTech LLC agentic devel
 
 This skill owns buyer-facing commercial scope before signature: proposals, SOW attachments, approval summaries, change-order proposals, and pilot recommendations. Use `agentic-discovery-skill` for upstream fact collection, `agentic-contract-skill` for agreement PDFs and legal-template artifacts, `agentic-invoice-skill` for payment requests, `agentic-delivery-skill` after approval, and `agentic-email-skill` only for the covering message that sends or follows up on the proposal.
 
-## Core Workflow
+## Instructions
+
+Start only on an explicit request. Keep drafts local and obtain human approval before handing them off for external use.
 
 1. Identify the commercial stage: post-discovery recap, pilot proposal, full proposal, SOW, procurement summary, change order, expansion, retainer, or evaluation/risk plan.
 2. Gather only verified facts: client, workflow, pain, systems, timeline, budget model, stakeholders, decision criteria, constraints, approval rules, and desired next step.
@@ -82,9 +87,13 @@ When several templates fit, choose by buyer decision need first, then stage, the
 - `references/proposal-lifecycle.md`: load for end-to-end flow from discovery through contract/invoice handoff.
 - `references/proposal-catalog.md`: load for the near-exhaustive proposal/SOW template library.
 - `references/template-index.json`: machine-readable template metadata used by the renderer.
-- `scripts/render_proposal.py`: list proposal templates or render a draft with placeholders.
 
-## Renderer
+| Script | Use |
+| --- | --- |
+| `scripts/render_proposal.py` | List templates or fill one using verified facts. |
+| `scripts/render_pdf.py` | Render an existing Markdown draft as a PDF with an optional PNG preview. |
+
+## Examples
 
 ```bash
 python3 scripts/render_proposal.py --list
@@ -108,8 +117,15 @@ python3 scripts/render_proposal.py --template one-page-pilot-proposal \
 ```
 
 - `--no-pdf` emits Markdown only (the original behavior); `--no-cover` drops the cover page.
-- Already drafted the Markdown yourself? Render it directly: `python3 scripts/render_pdf.py --markdown artifact.md --out artifact.pdf --logo assets/logo.png --title "..."`.
-- The PDF supports a Markdown subset: `#`/`##`/`###` headings, paragraphs, `-` bullets, tables, `>` callouts, `**bold**`, and `[PAGE_BREAK]`. PDF requires `reportlab`; the optional `--png` preview requires `pypdfium2` and `pillow`. See `assets/examples/` for a rendered example.
+- For authorized CompleteTech output from an existing draft in a full checkout, run `python3 scripts/render_pdf.py --markdown artifact.md --out artifact.pdf --bundled-logo --title "..."`.
+- Text-only installations omit the logo. Replace `--bundled-logo` with `--logo PATH` to use approved local artwork, or omit both options for a preview.
+- The PDF supports a Markdown subset: `#`/`##`/`###` headings, paragraphs, `-` bullets, tables, `>` callouts, `**bold**`, and `[PAGE_BREAK]`. PDF requires `reportlab`; the optional `--png` preview requires `pypdfium2` and `pillow`. See `assets/examples/example.md` for the sample source. The full checkout also includes its rendered files.
+
+## Troubleshooting
+
+- **Requirements.** Run the commands from the skill root with Python 3. Install the pinned dependencies in `requirements.txt` before rendering a PDF or PNG.
+- **Missing output.** Check that the requested file exists and review it. If the template renderer reports a skipped PDF, install the rendering dependencies and rerun. A printed Markdown draft alone does not verify the PDF.
+- **Missing logo.** Check the local file and brand approval. If either is missing, stop before preparing a branded handoff. An unbranded preview is suitable for internal review.
 
 ## Network Boundary
 

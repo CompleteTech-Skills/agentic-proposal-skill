@@ -27,10 +27,9 @@ venv/
 env/
 ENV/
 
-.env
-.env.*
+.env*
 !.env.example
-secrets.json
+secrets*.json
 *_secret.ini
 *_local.ini
 *.tmp
