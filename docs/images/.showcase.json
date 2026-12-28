@@ -1,0 +1,151 @@
+{
+ "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+ "evidence": {
+  "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+  "inputs": {
+   "description": "Create branded CompleteTech LLC agentic development proposals, statements of work, and pilot plans as PDFs.",
+   "icon_sha256": "bf7546be3f635275ab337a68239410c6b0cf9efac63c1168daff48ae75bf29a7",
+   "language": "Python",
+   "license": "MIT",
+   "override_sha256": "862ec2925c9cad3e9c55de37c7eaa9fa5cb47f52d5ee871f4685110bb2cc6b46",
+   "owner": "CompleteTech-Skills",
+   "repo": "agentic-proposal-skill",
+   "topics": [
+    "agent-skills",
+    "agentic-ai",
+    "agentic-development",
+    "agentic-workflows",
+    "claude-skill",
+    "codex-skill",
+    "completetech",
+    "pdf-generator",
+    "proposal",
+    "sow"
+   ],
+   "type": "agent-skills",
+   "visibility": "public"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "0613e50e6a9ff72bf9255b39ebb8dd6d14fb6fe353fb3b41dab6069f467946cf"
+   },
+   "assets/examples/example.png": {
+    "sha256": "30483e103dfefbd39e2ab0c75729d79ba73855bb99ce95a043bda885a5b7fc12"
+   },
+   "docs/images/banner.png": {
+    "sha256": "512e964883676ad77bc24dd42a5ad63182e8b29888361436d476b48f97e8f5d2"
+   },
+   "docs/images/card.svg": {
+    "sha256": "110dc600ec97f0eb092cd1c675453b48108e7f0cb8956fa65ee12b9ae57930f4"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "75747ea5f607ba24c823f75d42e451aaf9024eb01609fe2f30005ff526fc7eae",
+ "inputs": {
+  "description": "Create branded CompleteTech LLC agentic development proposals, statements of work, and pilot plans as PDFs.",
+  "icon_sha256": "bf7546be3f635275ab337a68239410c6b0cf9efac63c1168daff48ae75bf29a7",
+  "language": "Python",
+  "license": "MIT",
+  "override_sha256": "862ec2925c9cad3e9c55de37c7eaa9fa5cb47f52d5ee871f4685110bb2cc6b46",
+  "owner": "CompleteTech-Skills",
+  "repo": "agentic-proposal-skill",
+  "topics": [
+   "agent-skills",
+   "agentic-ai",
+   "agentic-development",
+   "agentic-workflows",
+   "claude-skill",
+   "codex-skill",
+   "completetech",
+   "pdf-generator",
+   "proposal",
+   "sow"
+  ],
+  "type": "agent-skills",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 143602,
+   "chips": [
+    {
+     "box": [
+      520,
+      241.5,
+      170.0,
+      38
+     ],
+     "kind": "attr",
+     "source": "topics",
+     "text": "Claude · Codex"
+    },
+    {
+     "box": [
+      702.0,
+      241.5,
+      96.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "meta",
+     "text": "Python"
+    },
+    {
+     "box": [
+      810.1,
+      241.5,
+      63.6,
+      38
+     ],
+     "kind": "attr",
+     "source": "license",
+     "text": "MIT"
+    }
+   ],
+   "fingerprint": "75747ea5f607ba24c823f75d42e451aaf9024eb01609fe2f30005ff526fc7eae",
+   "icon_source": "repo",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1248476357,
+   "scale": 2,
+   "sha256": "512e964883676ad77bc24dd42a5ad63182e8b29888361436d476b48f97e8f5d2"
+  },
+  "card.svg": {
+   "bytes": 23541,
+   "fingerprint": "75747ea5f607ba24c823f75d42e451aaf9024eb01609fe2f30005ff526fc7eae",
+   "repository_id": 1248476357,
+   "sha256": "110dc600ec97f0eb092cd1c675453b48108e7f0cb8956fa65ee12b9ae57930f4"
+  }
+ },
+ "provenance": {
+  "fingerprint": "75747ea5f607ba24c823f75d42e451aaf9024eb01609fe2f30005ff526fc7eae",
+  "first_run_at": "2026-12-28T23:05:54Z",
+  "last_changed_at": "2026-12-28T23:05:54Z",
+  "last_run_at": "2026-12-28T23:05:54Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "assets/examples/example.png",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "CompleteTech-Skills/agentic-proposal-skill",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
