@@ -36,13 +36,13 @@ Part of the CompleteTech LLC agentic services skill library. This skill turns ve
 ## OpenClaw / ClawHub Metadata
 
 - Skill key: `agentic-proposal-skill`
-- Version-ready metadata: `1.0.2`
+- Version: `1.0.2` (from `SKILL.md`)
 - Homepage: https://github.com/CompleteTech-Skills/agentic-proposal-skill
 - README: https://github.com/CompleteTech-Skills/agentic-proposal-skill#readme
 - Runtime binaries: `python3`
-- Python packages: `reportlab>=4.0` (optional PNG preview: `pypdfium2`, `pillow`)
-- Intended registry/discovery tags: `latest`, `completetech`, `codex-skill`, `agentic-development`, `agentic-workflows`, `proposal`, `sow`, `sales`, `pdf`, `pdf-generator`
-- License: repository code, templates, and documentation use MIT; ClawHub publishing is intentionally skipped for now.
+- Python packages (`requirements.txt`): `reportlab>=4.0` for PDF rendering; optional PNG preview: `pypdfium2>=4.30`, `pillow>=13.0.0`. `SKILL.md` also declares `pyyaml>=6.0` for the quality validator.
+- Registry/discovery tags: `latest`, `agentic-ai`, `pdf-generator`, `proposal`, `sow`, `completetech`, `codex-skill`, `agentic-development`, `agentic-workflows`, `sales`, `pdf`
+- License: repository code, templates, and documentation use MIT; the repository is prepared for ClawHub publishing, not yet published (see `CLAW_HUB_PUBLISHING.md`).
 - Brand assets: CompleteTech LLC names, logos, seals, and brand assets are reserved; see `BRAND_ASSETS.md`.
 
 ## Workflow Diagram
@@ -68,8 +68,8 @@ flowchart LR
 
 ## What It Does
 
-- Selects the right proposal document by buyer stage and decision need.
-- Drafts discovery recaps, one-page pilots, full proposals, SOWs, roadmaps, evaluation plans, risk/control plans, change orders, retainer proposals, and buyer approval summaries.
+- Guides the choice of proposal document by buyer stage and decision need (see `SKILL.md`).
+- Provides 26 templates for discovery recaps, one-page pilots, full proposals, SOWs, roadmaps, evaluation plans, risk/control plans, change orders, retainer proposals, and buyer approval summaries.
 - Bridges the gap between outreach emails and signed contracts/invoices.
 - Keeps the offer focused on practical, bounded agentic workflow implementation with human approval gates, evaluation, monitoring, documentation, support, and handoff.
 
@@ -83,10 +83,27 @@ flowchart LR
 - `scripts/render_proposal.py` - deterministic template listing and rendering helper.
 - `scripts/render_pdf.py` - branded CompleteTech PDF generator (Markdown -> PDF + optional PNG preview).
 - `requirements.txt` - Python dependencies for branded PDF rendering.
+- `references/template-index.json` - template IDs, stages and types that the renderer reads.
+- `scripts/validate_quality.py` - quality gate: lint, parsing, Mermaid rendering, smoke tests and ClawHub bundle readiness.
+- `scripts/validate_package.py` - read-only check of the skill package files, links and images.
+- `tests/test_package_contract.py` - synthetic regression tests for the package contract.
+- `assets/` - logo, icon, social preview, the workflow diagram source, and the rendered example in `assets/examples/`.
+- `agents/openai.yaml` - agent interface metadata.
+- `skill-package.json` - package metadata: entry points, example input and network mode.
+- `pyproject.toml` - Ruff lint settings.
+- `.github/workflows/` - CI: the package contract tests and the quality gate.
+- `ONBOARDING.md` - first-use guide for the skill.
+- `QUALITY.md` - how to run the production-readiness checks.
+- `CONTRIBUTING.md`, `AGENTS.md`, `BRANDING.md` - contributor, maintainer and branding rules.
+- `CLAW_HUB_PUBLISHING.md` - what the ClawHub text bundle includes and how it is published.
+- `BRAND_ASSETS.md` - the reserved CompleteTech LLC brand assets.
+- `docs/images/` - banner and card images.
+- `examples/` - folder for runnable example inputs; the rendered demo is in `assets/examples/`.
 
 ## Quick Start
 
 ```bash
+pip install -r requirements.txt
 python3 scripts/render_proposal.py --list
 python3 scripts/render_proposal.py \
   --template one-page-pilot-proposal \
@@ -95,11 +112,13 @@ python3 scripts/render_proposal.py \
   --var pain="manual queue review is slowing response times"
 ```
 
+The renderer prints the filled Markdown. Unless `--no-pdf` is given, it also writes a PDF to the `--out` path, or to `output/<template>.pdf` by default. `--stage` and `--type` filter the `--list` output.
+
 Rendered templates are drafts. Replace placeholders with verified client, scope, timeline, pricing, risk, and approval details before use.
 
 ## Example
 
-![Support Email Triage Agent — Pilot Proposal preview](assets/examples/example.png)
+Preview: [Support Email Triage Agent — Pilot Proposal preview (PNG)](assets/examples/example.png) · [PDF](assets/examples/example.pdf).
 
 Example files: [Markdown](assets/examples/example.md) · [PDF](assets/examples/example.pdf) · [DOCX](assets/examples/example.docx).
 
@@ -126,6 +145,10 @@ The committed `example.{md,pdf,png}` use curated, realistic demonstration data f
 ## Brand Notes
 
 Use a direct, concrete, low-hype tone. Present agentic development as bounded workflow implementation: workflow discovery, tool routing, retrieval, approval gates, evaluation examples, logs, monitoring, documentation, and handoff. Do not invent proof, regulated-use assurances, legal claims, savings metrics, or client facts.
+
+## Runtime Permissions
+
+The renderer (`scripts/render_proposal.py`) reads `references/template-index.json` and `references/proposal-catalog.md`. It prints the filled Markdown to standard output. It writes a Markdown file only with `--markdown-out`, and a PNG preview only with `--png`. It writes a PDF to `--out`, or to `output/<template>.pdf` by default; `--no-pdf` skips the PDF. If reportlab is not installed, the PDF step is skipped with a message. The PDF uses `assets/logo.png` unless `--logo` is given, and carries a `DEMO DRAFT` watermark unless `--watermark ""` is passed. It does not send proposals or contact external services.
 
 ## Network Boundary
 

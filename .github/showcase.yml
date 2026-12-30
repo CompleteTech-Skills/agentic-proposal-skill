@@ -1,2 +1,5 @@
 for: CompleteTech-Skills/agentic-proposal-skill
 subtitle: Proposals, statements of work and pilot plans as PDFs
+chips:
+  key: ["PDF proposals"]
+  attrs: ["Python 3", "Offline", "CLI"]
