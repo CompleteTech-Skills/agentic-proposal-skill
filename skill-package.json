@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "family": "completetech-skills",
-  "repository": "CompleteTech-LLC/agentic-proposal-skill",
+  "repository": "CompleteTech-Skills/agentic-proposal-skill",
   "skill_name": "agentic-proposal-skill",
   "kind": "catalog-renderer",
   "entrypoints": ["scripts/render_proposal.py", "scripts/render_pdf.py"],
