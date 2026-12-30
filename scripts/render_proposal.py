@@ -94,6 +94,11 @@ def main() -> int:
     rendered = extract_template(args.template).format_map(SafeDict(values))
     print(rendered)
 
+    if args.markdown_out:
+        md_out = Path(args.markdown_out)
+        md_out.parent.mkdir(parents=True, exist_ok=True)
+        md_out.write_text(rendered, encoding="utf-8")
+
     if args.no_pdf:
         return 0
 
@@ -121,10 +126,6 @@ def main() -> int:
     logo = Path(args.logo) if args.logo else (ROOT / "assets" / "logo.png")
     out_pdf = Path(args.out) if args.out else (ROOT / "output" / f"{args.template}.pdf")
     out_pdf.parent.mkdir(parents=True, exist_ok=True)
-    if args.markdown_out:
-        md_out = Path(args.markdown_out)
-        md_out.parent.mkdir(parents=True, exist_ok=True)
-        md_out.write_text(rendered, encoding="utf-8")
     cfg = {
         "logo": logo if logo.exists() else None,
         "title": title, "eyebrow": "CompleteTech LLC", "doc_type": doc_type,
