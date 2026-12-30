@@ -4,7 +4,7 @@
 
 **CompleteTech LLC Skills** — Proposals and statements of work.
 
-[Overview](README.md) · [Agent instructions](SKILL.md) · [Contributing](CONTRIBUTING.md) · [Skill library](https://github.com/CompleteTech-LLC/agentic-services-orchestrator-skill/blob/main/references/skill-family.md)
+[Overview](README.md) · [Agent instructions](SKILL.md) · [Contributing](CONTRIBUTING.md) · [Skill library](https://github.com/CompleteTech-Skills/agentic-services-orchestrator-skill/blob/main/references/skill-family.md)
 
 ## 1. Choose the right skill
 
@@ -15,7 +15,7 @@ This is a `catalog-renderer`. Its install/activation key is **`agentic-proposal-
 Python 3.12 is the shared CI baseline. Git is needed only for cloning. The full GitHub checkout includes the existing brand assets; text-only registry packages can omit binary logos/previews and are not the target of the checkout validator.
 
 ```bash
-git clone https://github.com/CompleteTech-LLC/agentic-proposal-skill.git agentic-proposal-skill
+git clone https://github.com/CompleteTech-Skills/agentic-proposal-skill.git agentic-proposal-skill
 cd agentic-proposal-skill
 python3 -m venv .venv
 . .venv/bin/activate
@@ -41,6 +41,8 @@ Open the generated output and inspect page breaks, tables, logo, text and any re
 ## 4. Use the skill with your agent
 
 Read [SKILL.md](SKILL.md), select `agentic-proposal-skill` using your agent's skill activation mechanism, and provide verified inputs, the requested artifact, destination and required approval owners. Agent discovery paths differ by product; follow that product's installation documentation rather than assuming one global path. Do not grant broader permissions simply because multiple skills are installed together.
+
+In Codex, [`agents/openai.yaml`](agents/openai.yaml) intentionally sets `policy.allow_implicit_invocation: false` so this skill must be invoked explicitly. Other hosts may ignore that metadata; see [agents/README.md](agents/README.md) for the documented Codex exception, an explicit request example with synthetic facts, how to request a draft when facts are missing, and required human review boundaries before handoff.
 
 ## Branding and handoff
 
